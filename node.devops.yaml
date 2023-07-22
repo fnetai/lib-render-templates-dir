@@ -1,0 +1,7 @@
+targets:
+  - name: npm
+    enabled: true
+    deploy:
+      params:
+        name: "@flownet/lib-render-templates-dir"
+        version: 0.1.5

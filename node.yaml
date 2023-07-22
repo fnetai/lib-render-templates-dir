@@ -1,0 +1,7 @@
+name: lib-render-templates-dir
+bundleName: FLOWNET_RENDER_TEMPLATES_DIR
+dependencies:
+  - package: "@flownet/lib-list-files"
+    version: ^0.1
+  - package: "nunjucks"
+    version: ^3.2
