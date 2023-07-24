@@ -1,6 +1,8 @@
+"use strict";
+
 import nunjucks from "nunjucks";
-import fs from "fs";
-import path from "path";
+import fs from "node:fs";
+import path from "node:path";
 
 import flownetListFiles from "@flownet/lib-list-files";
 
