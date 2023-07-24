@@ -4,4 +4,13 @@ targets:
     deploy:
       params:
         name: "@flownet/lib-render-templates-dir"
-        version: 0.1.6
+        version: 0.1.7
+  - name: gitlab
+    enabled: true
+    deploy:
+      params:
+        name: lib-render-templates-dir
+        branch: staging
+    build:
+      id: 0ab877cc-5679-4477-8268-fad16ee37fa5
+      ts: 1690234020507
