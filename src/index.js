@@ -8,9 +8,11 @@ import flownetListFiles from "@flownet/lib-list-files";
 
 export default async ({
     dir,
-    pattern,
-    context,
+    pattern="**/*.njk",
     outDir,
+    context={},
+    copyUnmatchedAlso = false,
+    overwriteExisting = false,
 }) => {
 
     // Check if templates directory exists
@@ -24,10 +26,10 @@ export default async ({
     // List all template files
     const templateFiles = await flownetListFiles({
         dir: dir,
-        pattern: pattern || "**/*.njk",
+        pattern: pattern,
         dot: true,
     });
-    
+
     const renderedFiles = [];
 
     // Render all templates
@@ -40,10 +42,40 @@ export default async ({
 
         const templateFileOut = templateFile.replace(/\.njk$/, "");
         const templateFileOutPath = path.resolve(outDir, templateFileOut);
+
+        // Check if the file already exists and if we should overwrite it
+        if (!overwriteExisting && fs.existsSync(templateFileOutPath)) {
+            continue;
+        }
+
         fs.mkdirSync(path.dirname(templateFileOutPath), { recursive: true });
         fs.writeFileSync(templateFileOutPath, rendered);
 
         renderedFiles.push({ from: templateFile, to: templateFileOut });
+    }
+
+    // If copyNonMatching is true, copy files that don't match the pattern directly to outDir
+    if (copyUnmatchedAlso) {
+        const allFiles = await flownetListFiles({
+            dir: dir,
+            pattern: "**/*",
+            dot: true,
+        });
+
+        for (let file of allFiles) {
+            if (!templateFiles.includes(file)) {
+                const sourcePath = path.resolve(dir, file);
+                const destPath = path.resolve(outDir, file);
+
+                // Check if the file already exists and if we should overwrite it
+                if (!overwriteExisting && fs.existsSync(destPath)) {
+                    continue;
+                }
+
+                fs.mkdirSync(path.dirname(destPath), { recursive: true });
+                fs.copyFileSync(sourcePath, destPath);
+            }
+        }
     }
 
     return {

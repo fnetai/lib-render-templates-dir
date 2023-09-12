@@ -1,7 +1,35 @@
 name: lib-render-templates-dir
-bundleName: FLOWNET_RENDER_TEMPLATES_DIR
-dependencies:
-  - package: "@flownet/lib-list-files"
-    version: ^0.1
-  - package: "nunjucks"
-    version: ^3.2
+inputs:
+  - name: dir
+    type: string
+    required: true
+    describe: Directory to render templates from
+    alias: in
+  - name: pattern
+    type: string
+    required: false
+    describe: Glob pattern to match files with
+    default: '**/*.njk'
+    alias: pt
+  - name: outDir
+    type: string
+    required: true
+    describe: Directory to render templates to
+    alias: out
+  - name: context
+    type: object
+    required: false
+    describe: Context to render templates with
+    alias: ctx
+  - name: copyUnmatchedAlso
+    type: boolean
+    required: false
+    describe: Copy non-template files
+    default: false
+    alias: cp
+  - name: overwriteExisting
+    type: boolean
+    required: false
+    describe: Overwrite existing files
+    default: false
+    alias: ow
