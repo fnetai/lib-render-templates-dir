@@ -8,9 +8,9 @@ import flownetListFiles from "@flownet/lib-list-files";
 
 export default async ({
     dir,
-    pattern="**/*.njk",
+    pattern = "**/*.njk",
     outDir,
-    context={},
+    context = {},
     copyUnmatchedAlso = false,
     overwriteExisting = false,
 }) => {
@@ -73,11 +73,17 @@ export default async ({
                 }
 
                 fs.mkdirSync(path.dirname(destPath), { recursive: true });
-                fs.copyFileSync(sourcePath, destPath);
+
+                // Check if the source is a directory or a file
+                if (fs.statSync(sourcePath).isDirectory()) {
+                    fs.mkdirSync(destPath, { recursive: true });
+                } else {
+                    fs.copyFileSync(sourcePath, destPath);
+                }
             }
         }
     }
-
+    
     return {
         files: renderedFiles
     }
