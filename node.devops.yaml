@@ -7,10 +7,10 @@ targets:
           enabled: true
           name: fnet-render-templates-dir
         name: "@flownet/lib-render-templates-dir"
-        version: 0.1.11
+        version: 0.1.12
     build:
-      id: 1b06b229-6f78-400b-a5dd-cee92ccb8f46
-      ts: 1695316180141
+      id: TTEQVHDSvlMmHbgPC5yVN_4_
+      ts: 1696559092443
   - name: gitlab
     enabled: true
     deploy:
@@ -18,5 +18,5 @@ targets:
         name: lib-render-templates-dir
         branch: staging
     build:
-      id: 1b06b229-6f78-400b-a5dd-cee92ccb8f46
-      ts: 1695316188962
+      id: TTEQVHDSvlMmHbgPC5yVN_4_
+      ts: 1696559099501
