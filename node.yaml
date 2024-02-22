@@ -1,4 +1,8 @@
 name: lib-render-templates-dir
+features:
+  app: false
+  rollup:
+    iife: false
 inputs:
   - name: dir
     type: string

@@ -4,7 +4,7 @@ import nunjucks from "nunjucks";
 import fs from "node:fs";
 import path from "node:path";
 
-import flownetListFiles from "@flownet/lib-list-files";
+import flownetListFiles from "@fnet/list-files";
 
 export default async ({
     dir,
@@ -13,7 +13,7 @@ export default async ({
     context = {},
     copyUnmatchedAlso = false,
     overwriteExisting = false,
-}) => {
+}={}) => {
 
     // Check if templates directory exists
     if (!fs.existsSync(dir)) throw new Error(`Templates directory does not exist: ${dir}`);
