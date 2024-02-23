@@ -2,8 +2,6 @@ targets:
   - name: npm
     enabled: true
     params:
-      bin:
-        enabled: true
-        name: fnet-render-templates-dir
+      bin: fnet-render-templates-dir
       name: "@flownet/lib-render-templates-dir"
       version: 0.1.13

@@ -1,4 +1,8 @@
 name: lib-render-templates-dir
+
+npm::name: "@flownet/lib-render-templates-dir"
+s::repo.url: https://gitlab.com/fnetai/render-templates-dir.git
+
 features:
   app: false
   rollup:
