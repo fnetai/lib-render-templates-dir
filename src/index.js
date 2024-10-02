@@ -54,6 +54,8 @@ export default async ({
         renderedFiles.push({ from: templateFile, to: templateFileOut });
     }
 
+
+    const unmatchedFiles = [];
     // If copyNonMatching is true, copy files that don't match the pattern directly to outDir
     if (copyUnmatchedAlso) {
         const allFiles = await flownetListFiles({
@@ -74,6 +76,8 @@ export default async ({
 
                 fs.mkdirSync(path.dirname(destPath), { recursive: true });
 
+                unmatchedFiles.push({ from: file, to: file });
+
                 // Check if the source is a directory or a file
                 if (fs.statSync(sourcePath).isDirectory()) {
                     fs.mkdirSync(destPath, { recursive: true });
@@ -85,6 +89,7 @@ export default async ({
     }
     
     return {
-        files: renderedFiles
+        files: renderedFiles,
+        unmatched: unmatchedFiles,
     }
 }
