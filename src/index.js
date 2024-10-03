@@ -19,7 +19,8 @@ export default async ({
     if (!fs.existsSync(dir)) throw new Error(`Templates directory does not exist: ${dir}`);
 
     // Check if output directory exists
-    if (!fs.existsSync(outDir)) throw new Error(`Output directory does not exist: ${outDir}`);
+    if (!fs.existsSync(outDir))
+        fs.mkdirSync(outDir, { recursive: true });
 
     const nunjucksEnv = nunjucks.configure(dir, { watch: false });
 

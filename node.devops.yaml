@@ -4,4 +4,4 @@ targets:
     params:
       bin: fnet-render-templates-dir
       name: "@flownet/lib-render-templates-dir"
-      version: 0.1.16
+      version: 0.1.17
