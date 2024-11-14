@@ -1,12 +1,11 @@
 name: lib-render-templates-dir
 
-npm::name: "lib-render-templates-dir"
-
+ai::name: "@flownet/lib-render-templates-dir"
 s::repo.url: https://gitlab.com/fnetai/render-templates-dir.git
+
+input: g::file://./fnet/input.yaml
 
 features:
   app: false
   iife: false
   t::dev::s::cli.fargs.default: dev
-
-input: g::file://fnet.input.yaml

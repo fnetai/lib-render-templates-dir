@@ -1,17 +1,20 @@
 # @flownet/lib-render-templates-dir
 
-The **@flownet/lib-render-templates-dir** library is a utility project. It's developed around the principles of ease of use and efficiency in rendering multiple Nunjucks template files. The code is written in JavaScript and uses the Node.js platform.
+## Introduction
 
-The **main purpose** of this code is to render a directory of Nunjucks template files (*.njk extension) into regular HTML or other relevant formats. It accepts a directory of templates, an output directory and a context object, which specifies the data to be used in rendering the templates.
+The `@flownet/lib-render-templates-dir` is a utility designed for processing and rendering template files. This tool focuses on transforming Nunjucks templates into static files based on a given context, which can then be saved to a specified output directory. The utility is straightforward, offering a structured way to manage and render templates in large directory structures.
 
-### Functionality
+## How It Works
 
-* The code first checks the existence of both the template directory and output directory. If the given directories don’t exist, it throws an error message.
-* The program then lists all template files in the given directory, considering any file pattern, primarily paying attention to files with the .njk extension.
-* For each template file, the program compiles it with the specified context and renders it into a normal HTML or other applicable file format.
-* Concurrent to this, the code checks for the precondition of overwriting existing files. If the rendered file is already present in the output directory, and overwriting isn't permitted, the program skips to the next file.
-* It then proceeds to write the rendered file to the output directory, creating any necessary directories in the output path.
+This utility works by scanning a designated directory for Nunjucks template files, specified by a pattern. It then compiles these templates within the context provided by the user, and writes the rendered output to a chosen output directory. Additionally, the utility can also copy files that do not match the template pattern to the output directory, if configured to do so.
 
-For added functionality, the script also supports copying non-matching files directly to the output directory. If **copyUnmatchedAlso** is set to true, the code identifies files that were not matched as templates and copies them to the output directory, again respecting the overwrite policy. 
+## Key Features
 
-In summary, this library provides end-users with an efficient way to render a directory of Nunjucks templates into another format such as HTML or copy non-matching files to an alternative directory. It also respects overwrite permissions to prevent unsolicited loss of pre-existing data.
+- **Template Rendering**: Compiles and renders Nunjucks template files using a specified context.
+- **File Management**: Supports listing and processing files in directory structures.
+- **Configurable Output**: Allows specifying an output directory and customizing whether to overwrite existing files.
+- **Unmatched File Handling**: Provides an option to copy files that do not match the template pattern to the output directory.
+
+## Conclusion
+
+The `@flownet/lib-render-templates-dir` utility offers a practical way to render and manage Nunjucks templates across directories. Its straightforward approach makes it a useful tool for projects that require automatic template rendering and file management.

@@ -1,0 +1,7 @@
+npm-publish:
+  type: npm
+  enabled: true
+  version: 0.1.18
+  params:
+    bin: fnet-render-templates-dir
+    name: "@flownet/lib-render-templates-dir"

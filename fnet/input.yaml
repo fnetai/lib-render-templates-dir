@@ -1,0 +1,35 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+type: object
+properties:
+  dir:
+    type: string
+    description: "Directory path to locate templates"
+  pattern:
+    type: string
+    description: "Glob pattern to match template files"
+    default: "**/*.njk"
+  outDir:
+    type: string
+    description: "Output directory to store rendered files"
+  context:
+    type: object
+    description: "Context object to populate templates"
+  copyUnmatchedAlso:
+    type: boolean
+    description: "Flag to copy unmatched files as well"
+    default: false
+  overwriteExisting:
+    type: boolean
+    description: "Flag to overwrite existing files"
+    default: false
+  ignore:
+    type: array
+    description: "List of patterns to ignore"
+    items:
+      type: string
+  unmatched:
+    type: boolean
+    description: "Flag to copy unmatched files (alias for copyUnmatchedAlso)"
+required:
+  - dir
+  - outDir
