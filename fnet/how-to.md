@@ -1,19 +1,19 @@
-# Developer Guide for @flownet/lib-render-templates-dir
+# Developer Guide for @fnet/render-templates-dir
 
 ## Overview
 
-The `@flownet/lib-render-templates-dir` library is a utility designed to streamline the rendering of Nunjucks templates from a specified directory. It offers a simple interface to render templates and optionally copies non-template files to an output directory. This can be particularly useful for generating static websites, configuration files, or any batch processing of templated content.
+The `@fnet/render-templates-dir` library is a utility designed to streamline the rendering of Nunjucks templates from a specified directory. It offers a simple interface to render templates and optionally copies non-template files to an output directory. This can be particularly useful for generating static websites, configuration files, or any batch processing of templated content.
 
 ## Installation
 
-To use the `@flownet/lib-render-templates-dir` library, you can install it via npm or yarn:
+To use the `@fnet/render-templates-dir` library, you can install it via npm or yarn:
 
 ```sh
 # Using npm
-npm install @flownet/lib-render-templates-dir
+npm install @fnet/render-templates-dir
 
 # Using yarn
-yarn add @flownet/lib-render-templates-dir
+yarn add @fnet/render-templates-dir
 ```
 
 ## Usage
@@ -23,7 +23,7 @@ The primary function provided by the library is `index`, which takes an options 
 ### Example
 
 ```javascript
-import renderTemplates from '@flownet/lib-render-templates-dir';
+import renderTemplates from '@fnet/render-templates-dir';
 
 async function renderMyTemplates() {
   try {

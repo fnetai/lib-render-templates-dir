@@ -1,7 +1,7 @@
 name: lib-render-templates-dir
 
-ai::name: "@flownet/lib-render-templates-dir"
-s::repo.url: https://gitlab.com/fnetai/render-templates-dir.git
+ai::name: "@fnet/render-templates-dir"
+s::repo.url: https://github.com/fnetai/lib-render-templates-dir.git
 
 input: g::file://./fnet/input.yaml
 

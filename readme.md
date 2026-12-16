@@ -1,8 +1,10 @@
-# @flownet/lib-render-templates-dir
+# @fnet/render-templates-dir
+
+> **New name.** From its next release, this package is published as `@fnet/render-templates-dir`. The old name, `@flownet/lib-render-templates-dir`, stays on npm (last version 0.1.19) and gets no more updates.
 
 ## Introduction
 
-The `@flownet/lib-render-templates-dir` is a utility designed for processing and rendering template files. This tool focuses on transforming Nunjucks templates into static files based on a given context, which can then be saved to a specified output directory. The utility is straightforward, offering a structured way to manage and render templates in large directory structures.
+The `@fnet/render-templates-dir` is a utility designed for processing and rendering template files. This tool focuses on transforming Nunjucks templates into static files based on a given context, which can then be saved to a specified output directory. The utility is straightforward, offering a structured way to manage and render templates in large directory structures.
 
 ## How It Works
 
@@ -17,4 +19,4 @@ This utility works by scanning a designated directory for Nunjucks template file
 
 ## Conclusion
 
-The `@flownet/lib-render-templates-dir` utility offers a practical way to render and manage Nunjucks templates across directories. Its straightforward approach makes it a useful tool for projects that require automatic template rendering and file management.
+The `@fnet/render-templates-dir` utility offers a practical way to render and manage Nunjucks templates across directories. Its straightforward approach makes it a useful tool for projects that require automatic template rendering and file management.

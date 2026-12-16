@@ -13,7 +13,8 @@ export default async ({
   copyUnmatchedAlso = false,
   overwriteExisting = false,
   ignore,
-  unmatched
+  unmatched,
+  follow
 } = {}) => {
 
 
@@ -36,6 +37,7 @@ export default async ({
     pattern: pattern,
     dot: true,
     ignore: ignore,
+    follow
   });
 
   const renderedFiles = [];
@@ -70,7 +72,8 @@ export default async ({
       dir: dir,
       pattern: "**/*",
       dot: true,
-      ignore
+      ignore,
+      follow
     });
 
     for (let file of allFiles) {
