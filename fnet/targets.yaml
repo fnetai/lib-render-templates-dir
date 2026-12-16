@@ -1,7 +1,7 @@
 npm-publish:
   type: npm
   enabled: true
-  version: 0.1.19
+  version: 0.1.20
   params:
     bin: fnet-render-templates-dir
     name: "@fnet/render-templates-dir"
