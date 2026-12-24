@@ -116,9 +116,9 @@ That change is not in this repository's history yet; it must be added before the
 ## Build, test and run
 
 ```sh
-fnode build          # builds .workspace/dist (esm, cjs and the cli)
+fnode build          # builds .workspace/bun/dist (esm, cjs and the cli)
 bun test test        # test/render-templates-dir.test.js
-bun .workspace/dist/cli/esm/index.js --dir templates --outDir out --context.title Hello
+bun .workspace/bun/dist/cli/esm/index.js --dir templates --outDir out --context.title Hello
 ```
 
 The test makes a template folder in a temporary folder and checks rendering, subfolders, an
