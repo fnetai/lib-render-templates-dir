@@ -2,7 +2,7 @@ import { test, expect, beforeEach, afterEach } from 'bun:test';
 import { mkdtempSync, rmSync, writeFileSync, readFileSync, mkdirSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import renderTemplatesDir from '../.workspace/dist/default/esm/index.js';
+import renderTemplatesDir from '../.workspace/bun/dist/default/esm/index.js';
 
 // A folder of templates in a folder of its own: two .njk files (one in a subfolder, one that
 // includes a partial), a plain file, a dot file, and a folder to ignore.
